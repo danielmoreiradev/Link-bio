@@ -1,0 +1,282 @@
+:root {
+    --primaria: #0097fe;
+    --secundaria: #51038a;
+    --destaque: #2cc9fe;
+    --branco: #ffffff;
+    --fundo-base: #030108;
+    --fundo-vidro: rgba(255, 255, 255, 0.03);
+    --borda-vidro: rgba(255, 255, 255, 0.08);
+    --sombra-premium: 0 20px 50px rgba(0, 0, 0, 0.5);
+    --transicao: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--fundo-base);
+    color: var(--branco);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+/* Fundo com bolhas animadas */
+.fundo-animado {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #080315 0%, #030108 100%);
+}
+
+.bolha {
+    position: absolute;
+    filter: blur(80px);
+    opacity: 0.4;
+    border-radius: 50%;
+    animation: flutuar 20s infinite alternate ease-in-out;
+    will-change: transform;
+}
+
+.bolha-1 {
+    width: 60vw; height: 60vw;
+    background: var(--secundaria);
+    top: -20%; left: -10%;
+}
+
+.bolha-2 {
+    width: 50vw; height: 50vw;
+    background: var(--primaria);
+    bottom: -15%; right: -5%;
+    animation-delay: -5s;
+}
+
+.bolha-3 {
+    width: 40vw; height: 40vw;
+    background: var(--destaque);
+    top: 30%; left: 40%;
+    opacity: 0.2;
+    animation-duration: 25s;
+}
+
+@keyframes flutuar {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(5vw, 10vh) scale(1.1); }
+}
+
+
+.painel-vidro {
+    width: 100%;
+    max-width: 450px;
+    background: var(--fundo-vidro);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--borda-vidro);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 32px;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: var(--sombra-premium), inset 0 0 40px rgba(0, 151, 254, 0.03);
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: entrar 0.8s forwards ease-out;
+}
+
+@keyframes entrar {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilos do perfil */
+.info-perfil {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.container-avatar {
+    position: relative;
+    width: 110px; height: 110px;
+    margin: 0 auto 20px;
+}
+
+.container-avatar img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--destaque);
+    box-shadow: 0 0 25px rgba(44, 201, 254, 0.25);
+}
+
+.indicador-status {
+    position: absolute;
+    bottom: 6px; right: 6px;
+    width: 12px; height: 12px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #030108; 
+}
+
+.indicador-status::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: pulsar 2s infinite;
+    z-index: -1;
+}
+
+@keyframes pulsar {
+    100% { transform: scale(2.5); opacity: 0; }
+}
+
+.cargo {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--destaque);
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.nome {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.85rem;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, var(--destaque) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.biografia {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+
+.grade-links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.botao-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    text-decoration: none;
+    transition: var(--transicao);
+    position: relative;
+    overflow: hidden;
+}
+
+.botao-link:active {
+    transform: scale(0.97);
+}
+
+.titulo-botao {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: var(--branco);
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+    display: block;
+}
+
+.desc-botao {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.icone-botao {
+    width: 42px; height: 42px;
+    background: rgba(44, 201, 254, 0.08);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--destaque);
+    font-size: 1.1rem;
+    transition: var(--transicao);
+}
+
+.botao-link.destacado {
+    background: linear-gradient(135deg, rgba(81, 3, 138, 0.3) 0%, rgba(0, 151, 254, 0.3) 100%);
+    border-color: rgba(44, 201, 254, 0.2);
+}
+
+/* Redes Sociais e Rodapé */
+.linha-redes {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.icone-rede {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    transition: var(--transicao);
+    text-decoration: none;
+}
+
+.direitos-autorais {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.25);
+}
+
+/* Ajustes para telas maiores */
+@media (min-width: 768px) {
+    .painel-vidro { max-width: 480px; padding: 50px 32px; }
+    .nome { font-size: 2rem; }
+    
+    .botao-link:hover {
+        background: rgba(44, 201, 254, 0.06);
+        border-color: rgba(44, 201, 254, 0.3);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 151, 254, 0.1);
+    }
+    
+    .botao-link:hover .icone-botao {
+        background: var(--destaque);
+        color: #fff;
+        transform: scale(1.1);
+    }
+    
+    .icone-rede:hover {
+        background: var(--destaque);
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(44, 201, 254, 0.2);
+    }
+}
